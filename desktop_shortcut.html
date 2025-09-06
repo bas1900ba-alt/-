@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رفع ملف المعلمين - اختصار سطح المكتب</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .shortcut-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .icon {
+            font-size: 4em;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+
+        .description {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .action-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .secondary-button {
+            background: #6c757d;
+            margin-top: 15px;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-size: 0.9em;
+        }
+
+        .secondary-button:hover {
+            background: #5a6268;
+        }
+
+        .features {
+            text-align: right;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .features h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .features ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .features li {
+            color: #666;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        .features li:before {
+            content: "✓";
+            color: #28a745;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="shortcut-container">
+        <div class="icon">
+            <i class="fas fa-cloud-upload-alt"></i>
+        </div>
+
+        <h1>رفع ملف المعلمين</h1>
+        <p class="description">
+            أداة سريعة لرفع ملفات بيانات المعلمين من سطح المكتب
+        </p>
+
+        <a href="upload_teachers.html" class="action-button">
+            <i class="fas fa-upload"></i> فتح أداة الرفع
+        </a>
+
+        <a href="FILE_FORMAT_GUIDE.md" class="secondary-button" target="_blank">
+            <i class="fas fa-question-circle"></i> دليل التنسيقات
+        </a>
+
+        <div class="features">
+            <h3>الميزات:</h3>
+            <ul>
+                <li>دعم جميع تنسيقات الملفات</li>
+                <li>واجهة سهلة وبديهية</li>
+                <li>معالجة سريعة وآمنة</li>
+                <li>تقارير مفصلة للنتائج</li>
+                <li>حفظ تلقائي للبيانات</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Auto-redirect if opened from desktop shortcut
+        if (window.location.protocol === 'file:') {
+            // If opened as file, redirect to upload page
+            window.location.href = 'upload_teachers.html';
+        }
+    </script>
+</body>
+</html>

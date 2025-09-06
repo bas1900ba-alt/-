@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رفع ملف المعلمين</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.21/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        // Configure PDF.js worker
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .upload-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .upload-icon {
+            font-size: 4em;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .upload-area {
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: #f8f9ff;
+        }
+
+        .upload-area:hover {
+            border-color: #764ba2;
+            background: #f0f2ff;
+        }
+
+        .upload-area.dragover {
+            border-color: #764ba2;
+            background: #e8ecff;
+        }
+
+        .upload-icon-small {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .file-types {
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .file-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .file-info.show {
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .results {
+            margin-top: 20px;
+            text-align: right;
+        }
+
+        .success-count {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .error-count {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .back-link:hover {
+            color: #e9ecef;
+        }
+
+        @media (max-width: 768px) {
+            .upload-container {
+                padding: 20px;
+                margin: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">
+        <i class="fas fa-arrow-right"></i> العودة للرئيسية
+    </a>
+
+    <div class="upload-container">
+        <div class="upload-icon">
+            <i class="fas fa-cloud-upload-alt"></i>
+        </div>
+
+        <h1>رفع ملف المعلمين</h1>
+        <p class="subtitle">اختر ملف البيانات لرفع معلومات المعلمين</p>
+
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon-small">
+                <i class="fas fa-file-upload"></i>
+            </div>
+            <div class="upload-text">اضغط هنا أو اسحب الملف إلى هنا</div>
+            <div class="file-types">يدعم: CSV, Excel, Word, PowerPoint, PDF</div>
+        </div>
+
+        <input type="file" id="fileInput" accept=".csv,.xlsx,.xls,.docx,.pptx,.pdf" style="display: none;">
+
+        <div class="file-info" id="fileInfo">
+            <div class="file-name">الملف المختار: <span id="selectedFile"></span></div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="results" id="results" style="display: none;">
+            <h3>نتائج الرفع:</h3>
+            <p>تم رفع <span class="success-count" id="successCount">0</span> معلم بنجاح</p>
+            <p id="errorSection" style="display: none;">تم تجاهل <span class="error-count" id="errorCount">0</span> سجل بسبب أخطاء</p>
+            <div id="errorDetails" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const fileInfo = document.getElementById('fileInfo');
+            const selectedFile = document.getElementById('selectedFile');
+            const progressFill = document.getElementById('progressFill');
+            const results = document.getElementById('results');
+
+            // Load existing teachers
+            let teachers = JSON.parse(localStorage.getItem('teachers')) || [];
+
+            // Upload area events
+            uploadArea.addEventListener('click', () => fileInput.click());
+
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragover');
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    processFile(files[0]);
+                }
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    processFile(file);
+                }
+            });
+
+            function processFile(file) {
+                selectedFile.textContent = file.name;
+                fileInfo.classList.add('show');
+
+                // Show progress
+                progressFill.style.width = '30%';
+
+                const fileExtension = file.name.split('.').pop().toLowerCase();
+
+                setTimeout(() => {
+                    progressFill.style.width = '60%';
+
+                    if (fileExtension === 'csv') {
+                        processCSV(file);
+                    } else if (fileExtension === 'xlsx' || fileExtension === 'xls') {
+                        processExcel(file);
+                    } else if (fileExtension === 'docx') {
+                        processWord(file);
+                    } else if (fileExtension === 'pptx') {
+                        processPowerPoint(file);
+                    } else if (fileExtension === 'pdf') {
+                        processPDF(file);
+                    } else {
+                        alert('يرجى اختيار ملف من التنسيقات المدعومة');
+                        resetUpload();
+                    }
+                }, 500);
+            }
+
+            function processCSV(file) {
+                Papa.parse(file, {
+                    header: true,
+                    encoding: 'utf-8',
+                    complete: function(results) {
+                        progressFill.style.width = '100%';
+                        setTimeout(() => {
+                            processTeacherData(results.data);
+                        }, 500);
+                    },
+                    error: function(error) {
+                        console.error('خطأ في قراءة الملف:', error);
+                        alert('حدث خطأ في قراءة الملف');
+                        resetUpload();
+                    }
+                });
+            }
+
+            function processExcel(file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const sheetName = workbook.SheetNames[0];
+                    const worksheet = workbook.Sheets[sheetName];
+                    const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+                    const headers = jsonData[0];
+                    const rows = jsonData.slice(1);
+                    const teacherData = rows.map(row => {
+                        return {
+                            [headers[0]]: row[0],
+                            [headers[1]]: row[1],
+                            [headers[2]]: row[2]
+                        };
+                    });
+
+                    progressFill.style.width = '100%';
+                    setTimeout(() => {
+                        processTeacherData(teacherData);
+                    }, 500);
+                };
+                reader.readAsArrayBuffer(file);
+            }
+
+            function processWord(file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const arrayBuffer = e.target.result;
+
+                    mammoth.extractRawText({ arrayBuffer: arrayBuffer })
+                        .then(function(result) {
+                            const text = result.value;
+                            const teacherData = parseTextToTeachers(text);
+                            progressFill.style.width = '100%';
+                            setTimeout(() => {
+                                processTeacherData(teacherData);
+                            }, 500);
+                        })
+                        .catch(function(error) {
+                            console.error('خطأ في قراءة ملف Word:', error);
+                            alert('حدث خطأ في قراءة ملف Word');
+                            resetUpload();
+                        });
+                };
+                reader.readAsArrayBuffer(file);
+            }
+
+            function processPowerPoint(file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const arrayBuffer = e.target.result;
+                    const text = extractTextFromBinary(arrayBuffer);
+                    const teacherData = parseTextToTeachers(text);
+                    progressFill.style.width = '100%';
+                    setTimeout(() => {
+                        processTeacherData(teacherData);
+                    }, 500);
+                };
+                reader.readAsArrayBuffer(file);
+            }
+
+            function processPDF(file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const arrayBuffer = e.target.result;
+
+                    pdfjsLib.getDocument({ data: arrayBuffer }).promise.then(function(pdf) {
+                        let textContent = '';
+                        const promises = [];
+
+                        for (let i = 1; i <= pdf.numPages; i++) {
+                            promises.push(
+                                pdf.getPage(i).then(function(page) {
+                                    return page.getTextContent();
+                                })
+                            );
+                        }
+
+                        Promise.all(promises).then(function(textContents) {
+                            textContents.forEach(function(textContentItem) {
+                                textContentItem.items.forEach(function(item) {
+                                    textContent += item.str + ' ';
+                                });
+                                textContent += '\n';
+                            });
+
+                            const teacherData = parseTextToTeachers(textContent);
+                            progressFill.style.width = '100%';
+                            setTimeout(() => {
+                                processTeacherData(teacherData);
+                            }, 500);
+                        });
+                    }).catch(function(error) {
+                        console.error('خطأ في قراءة ملف PDF:', error);
+                        alert('حدث خطأ في قراءة ملف PDF');
+                        resetUpload();
+                    });
+                };
+                reader.readAsArrayBuffer(file);
+            }
+
+            function extractTextFromBinary(arrayBuffer) {
+                const uint8Array = new Uint8Array(arrayBuffer);
+                let text = '';
+                for (let i = 0; i < uint8Array.length; i++) {
+                    if (uint8Array[i] >= 32 && uint8Array[i] <= 126) {
+                        text += String.fromCharCode(uint8Array[i]);
+                    } else if (uint8Array[i] === 10 || uint8Array[i] === 13) {
+                        text += '\n';
+                    }
+                }
+                return text;
+            }
+
+            function parseTextToTeachers(text) {
+                const lines = text.split('\n').filter(line => line.trim() !== '');
+                const teacherData = [];
+
+                lines.forEach((line, index) => {
+                    const parts = line.split(/[,\t|]/).map(part => part.trim());
+
+                    if (parts.length >= 3) {
+                        const teacher = {
+                            'الاسم': parts[0],
+                            'رقم الوظيفي': parts[1],
+                            'المهنة المدرسية': parts[2]
+                        };
+                        teacherData.push(teacher);
+                    }
+                });
+
+                return teacherData;
+            }
+
+            function processTeacherData(data) {
+                let successCount = 0;
+                let errorCount = 0;
+                const errors = [];
+
+                data.forEach((row, index) => {
+                    const name = row['الاسم'] || row['اسم'] || row['Name'] || row[Object.keys(row)[0]];
+                    const id = row['رقم الوظيفي'] || row['رقم'] || row['ID'] || row[Object.keys(row)[1]];
+                    const specialty = row['المهنة المدرسية'] || row['تخصص'] || row['Specialty'] || row[Object.keys(row)[2]];
+
+                    if (name && id && specialty) {
+                        const existingTeacher = teachers.find(t => t.id === id.toString());
+                        if (!existingTeacher) {
+                            const newTeacher = {
+                                name: name.toString().trim(),
+                                id: id.toString().trim(),
+                                specialty: specialty.toString().trim()
+                            };
+                            teachers.push(newTeacher);
+                            successCount++;
+                        } else {
+                            errors.push(`الصف ${index + 1}: المعلم موجود مسبقاً (رقم الوظيفي: ${id})`);
+                            errorCount++;
+                        }
+                    } else {
+                        errors.push(`الصف ${index + 1}: بيانات ناقصة`);
+                        errorCount++;
+                    }
+                });
+
+                // Save to localStorage
+                localStorage.setItem('teachers', JSON.stringify(teachers));
+
+                // Show results
+                document.getElementById('successCount').textContent = successCount;
+                document.getElementById('errorCount').textContent = errorCount;
+
+                if (errorCount > 0) {
+                    document.getElementById('errorSection').style.display = 'block';
+                    document.getElementById('errorDetails').innerHTML = '<ul>' +
+                        errors.map(error => `<li>${error}</li>`).join('') + '</ul>';
+                    document.getElementById('errorDetails').style.display = 'block';
+                }
+
+                results.style.display = 'block';
+
+                // Reset after 5 seconds
+                setTimeout(() => {
+                    resetUpload();
+                }, 5000);
+            }
+
+            function resetUpload() {
+                fileInput.value = '';
+                fileInfo.classList.remove('show');
+                progressFill.style.width = '0%';
+                results.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

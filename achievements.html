@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنجازات المدرسية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>إنجازات المدرسية</h1>
+        <p>مشروع الإجادة التربوية</p>
+    </header>
+    <main>
+        <div class="tabs">
+            <button class="tab-btn" data-tab="attached-achievements">قائمة الإنجازات المرفقة</button>
+            <button class="tab-btn active" data-tab="final-test">اختبار تجريبي نهائي</button>
+            <button class="tab-btn" data-tab="student-notebook">كراسة طالب</button>
+            <button class="tab-btn" data-tab="subject-summary">ملخص للمادة</button>
+            <button class="tab-btn" data-tab="electronic-activities">أنشطة الكترونية</button>
+            <button class="tab-btn" data-tab="model-lessons">حصص نموذجية</button>
+            <button class="tab-btn" data-tab="professional-development">تنمية مهنية</button>
+            <button class="tab-btn" data-tab="school-initiatives">مبادرات مدرسية</button>
+            <button class="tab-btn" data-tab="community-initiatives">مبادرات مجتمعية</button>
+            <button class="tab-btn" data-tab="other">أخرى</button>
+
+        </div>
+
+        <div id="final-test" class="tab-content active">
+            <h2>اختبار تجريبي نهائي</h2>
+            <div class="pdf-upload-section">
+                <input type="file" id="final-test-file" accept=".pdf">
+                <button id="upload-final-test">رفع الملف</button>
+            </div>
+            <div id="final-test-list" class="pdf-list"></div>
+        </div>
+
+        <div id="student-notebook" class="tab-content">
+            <h2>كراسة طالب</h2>
+            <div class="pdf-upload-section">
+                <input type="file" id="student-notebook-file" accept=".pdf">
+                <button id="upload-student-notebook">رفع الملف</button>
+            </div>
+            <div id="student-notebook-list" class="pdf-list"></div>
+        </div>
+
+        <div id="subject-summary" class="tab-content">
+            <h2>ملخص للمادة</h2>
+            <div class="pdf-upload-section">
+                <input type="file" id="subject-summary-file" accept=".pdf">
+                <button id="upload-subject-summary">رفع الملف</button>
+            </div>
+            <div id="subject-summary-list" class="pdf-list"></div>
+        </div>
+
+        <div id="electronic-activities" class="tab-content">
+            <h2>أنشطة الكترونية</h2>
+            <div class="pdf-upload-section">
+                <input type="file" id="electronic-activities-file" accept=".pdf">
+                <button id="upload-electronic-activities">رفع الملف</button>
+            </div>
+            <div id="electronic-activities-list" class="pdf-list"></div>
+        </div>
+
+        <div id="model-lessons" class="tab-content">
+            <h2>حصص نموذجية</h2>
+            <div class="pdf-upload-section">
+                <input type="file" id="model-lessons-file" accept=".pdf">
+                <button id="upload-model-lessons">رفع الملف</button>
+            </div>
+            <div id="model-lessons-list" class="pdf-list"></div>
+        </div>
+
+        <div id="professional-development" class="tab-content">
+            <h2>تنمية مهنية</h2>
+            <div class="pdf-upload-section">
+                <input type="file" id="professional-development-file" accept=".pdf">
+                <button id="upload-professional-development">رفع الملف</button>
+            </div>
+            <div id="professional-development-list" class="pdf-list"></div>
+        </div>
+
+        <div id="school-initiatives" class="tab-content">
+            <h2>مبادرات مدرسية</h2>
+            <div class="pdf-upload-section">
+                <input type="file" id="school-initiatives-file" accept=".pdf">
+                <button id="upload-school-initiatives">رفع الملف</button>
+            </div>
+            <div id="school-initiatives-list" class="pdf-list"></div>
+        </div>
+
+        <div id="community-initiatives" class="tab-content">
+            <h2>مبادرات مجتمعية</h2>
+            <div class="pdf-upload-section">
+                <input type="file" id="community-initiatives-file" accept=".pdf">
+                <button id="upload-community-initiatives">رفع الملف</button>
+            </div>
+            <div id="community-initiatives-list" class="pdf-list"></div>
+        </div>
+
+        <div id="other" class="tab-content">
+            <h2>أخرى</h2>
+            <div class="pdf-upload-section">
+                <input type="file" id="other-file" accept=".pdf">
+                <button id="upload-other">رفع الملف</button>
+            </div>
+            <div id="other-list" class="pdf-list"></div>
+        </div>
+
+        <div id="attached-achievements" class="tab-content">
+            <h2>قائمة الإنجازات المرفقة</h2>
+            <div class="teacher-selection">
+                <label for="teacher-select">اختر المعلم:</label>
+                <select id="teacher-select">
+                    <option value="">اختر معلم</option>
+                </select>
+            </div>
+            <div class="manual-teacher-input">
+                <h3>أو أدخل بيانات المعلم يدوياً:</h3>
+                <div class="form-group">
+                    <label for="manual-name">اسم المعلم:</label>
+                    <input type="text" id="manual-name" placeholder="أدخل اسم المعلم">
+                </div>
+                <div class="form-group">
+                    <label for="manual-id">رقم الوظيفي:</label>
+                    <input type="text" id="manual-id" placeholder="أدخل رقم الوظيفي">
+                </div>
+                <div class="form-group">
+                    <label for="manual-specialty">المهنة المدرسية:</label>
+                    <select id="manual-specialty">
+                        <option value="">اختر المهنة المدرسية</option>
+                        <option value="مدير مدرسة">مدير مدرسة</option>
+                        <option value="مساعد مدير">مساعد مدير</option>
+                        <option value="أخصائي اجتماعي">أخصائي اجتماعي</option>
+                        <option value="أخصائي نفسي">أخصائي نفسي</option>
+                        <option value="أخصائي أنظمة">أخصائي أنظمة</option>
+                        <option value="أخصائي مصادر تعلم">أخصائي مصادر تعلم</option>
+                        <option value="منسق شؤون مدرسية">منسق شؤون مدرسية</option>
+                        <option value="معلم أول">معلم أول</option>
+                        <option value="معلم">معلم</option>
+                    </select>
+                </div>
+                <div class="approval-buttons">
+                    <button id="approve-teacher">موافقة</button>
+                    <button id="reject-teacher">رفض</button>
+                </div>
+            </div>
+            <div class="pdf-upload-section">
+                <input type="file" id="attached-file" accept=".pdf">
+                <button id="upload-attached">رفع الملف مع بيانات المعلم</button>
+            </div>
+            <div id="attached-list" class="pdf-list"></div>
+        </div>
+    </main>
+    <script src="js/achievements.js"></script>
+</body>
+</html>

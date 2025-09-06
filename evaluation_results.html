@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نتائج تقييم المعلمين</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>نتائج تقييم المعلمين</h1>
+        <p>مشروع الإجادة التربوية</p>
+    </header>
+    <main>
+        <div class="results-container">
+            <div class="search-section">
+                <h2>البحث عن معلم</h2>
+                <div class="search-form">
+                    <input type="text" id="searchName" placeholder="اسم المعلم">
+                    <input type="text" id="searchId" placeholder="رقم الوظيفي">
+                    <select id="searchSpecialty">
+                        <option value="">جميع التخصصات</option>
+                        <option value="مدير مدرسة">مدير مدرسة</option>
+                        <option value="مساعد مدير">مساعد مدير</option>
+                        <option value="أخصائي اجتماعي">أخصائي اجتماعي</option>
+                        <option value="أخصائي نفسي">أخصائي نفسي</option>
+                        <option value="أخصائي أنظمة">أخصائي أنظمة</option>
+                        <option value="أخصائي مصادر تعلم">أخصائي مصادر تعلم</option>
+                        <option value="منسق شؤون مدرسية">منسق شؤون مدرسية</option>
+                        <option value="معلم أول">معلم أول</option>
+                        <option value="معلم">معلم</option>
+                    </select>
+                    <button id="searchBtn">بحث</button>
+                </div>
+                <ul id="resultsList"></ul>
+            </div>
+            <div class="chart-section">
+                <h2>إنجازات أسبوعية</h2>
+                <canvas id="weeklyChart"></canvas>
+            </div>
+            <div class="chart-section">
+                <h2>إنجازات شهرية</h2>
+                <canvas id="monthlyChart"></canvas>
+            </div>
+            <div class="summary-section">
+                <h2>ملخص التقييمات</h2>
+                <div id="summary"></div>
+            </div>
+        </div>
+    </main>
+    <script src="js/test_data.js"></script>
+    <script src="js/evaluation_results.js"></script>
+</body>
+</html>

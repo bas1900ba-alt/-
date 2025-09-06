@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>إنشاء ملف Excel تجريبي</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <h1>إنشاء ملف Excel تجريبي للمعلمين</h1>
+    <button onclick="createExcelFile()">إنشاء وتحميل ملف Excel</button>
+
+            // إنشاء workbook
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.aoa_to_sheet(data);
+
+            // إضافة الورقة للكتاب
+            XLSX.utils.book_append_sheet(wb, ws, 'المعلمين');
+
+            // تحميل الملف
+            XLSX.writeFile(wb, 'sample_teachers.xlsx');
+        }
+    </script>
+</body>
+</html>
